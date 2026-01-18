@@ -1,0 +1,33 @@
+<div class="container my-5">
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="fw-bold border-bottom pb-2">Top Recommendations</h2>
+    </div>
+  </div>
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    <div class="col" *ngFor="let item of products">
+      <div class="card h-100 border-0 shadow-sm hover-shadow">
+        <div class="p-3 bg-light rounded-top d-flex align-items-center justify-content-center" style="height: 200px;">
+          <img [src]="item.imageUrl" class="img-fluid" [alt]="item.name" style="max-height: 100%;">
+        </div>
+
+        <div class="card-body d-flex flex-column">
+          <h6 class="card-title fw-bold text-dark text-truncate">{{ item.name }}</h6>
+          <p class="card-text text-muted small flex-grow-1">
+            {{ item.description | slice:0:80 }}...
+          </p>
+
+          <div class="mt-3">
+            <div class="d-flex align-items-center mb-2">
+              <span class="h4 mb-0 fw-bold">{{ item.price | currency }}</span>
+            </div>
+            <button class="btn btn-warning w-100 rounded-pill fw-bold">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

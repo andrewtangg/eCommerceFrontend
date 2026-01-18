@@ -1,12 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Navbar } from './components/navbar/navbar';
 
 @Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+selector: 'app-root',
+standalone: true,
+imports: [RouterOutlet, Navbar],
+templateUrl: './app.html', // Ensure you renamed app.component.html to app.html
+styleUrl: './app.scss'     // Ensure you renamed app.component.scss to app.scss
 })
-export class App {
-  protected readonly title = signal('frontend');
-}
+export class App { } // Class name is now simply App
