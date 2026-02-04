@@ -1,0 +1,39 @@
+<div class="container mt-5" *ngIf="product">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/">Products</a></li>
+      <li class="breadcrumb-item active">{{ product.category }}</li>
+    </ol>
+  </nav>
+
+  <div class="row">
+    <div class="col-md-5 mb-4">
+      <div class="card border-0 bg-light p-5">
+        <img [src]="product.imageUrl" class="img-fluid mx-auto" [alt]="product.name">
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <h1 class="fw-bold">{{ product.name }}</h1>
+      <p class="text-primary h4">{{ product.price | currency }}</p>
+      <hr>
+      <h5>About this item</h5>
+      <p>{{ product.description }}</p>
+      <ul class="text-muted small">
+        <li>Fast delivery available</li>
+        <li>Secure transaction</li>
+        <li>Eligible for Return, Refund or Replacement within 30 days of receipt</li>
+      </ul>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3">
+        <div class="h3 mb-3">{{ product.price | currency }}</div>
+        <p class="text-success small">In Stock</p>
+
+        <button class="btn btn-warning w-100 rounded-pill fw-bold mb-2">Add to Cart</button>
+        <button class="btn btn-orange w-100 rounded-pill fw-bold text-white" style="background-color: #ffa41c;">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
